@@ -58,7 +58,10 @@ def build_banner():
 
 SI = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/%s.svg"  # CC0, pinned
 CONTACTS = (("linkedin", "linkedin", "LinkedIn", "#0A66C2"), ("email", "gmail", "Email", "#EA4335"),
-            ("portfolio", "vercel", "Portfolio", "#f0f6fc"), ("instagram", "instagram", "Instagram", "#E4405F"))
+            ("portfolio", "site", "Portfolio", None), ("instagram", "instagram", "Instagram", "#E4405F"))
+# achmf.com's own monogram (header logo / icon.svg), viewBox 348x255, two colors
+SITE_LOGO = ('<path fill="#f2f3f5" fill-rule="evenodd" d="M280 0H348V36.3H287.5Q275 36.3 275 48.5V97.3H295.8L277.8 133H275V220L239.5 254.3V133H205Q195.8 133 195.8 142.5V210.5L160.8 245.5V143Q160.8 133 150 133H122V244.3H90.8V224.5L72.5 244.3H25L0 218V178L23.8 154.3H87V133H0V119.3L23.8 97.3H150L176.3 123.8L203 97.3H239.5V39.3ZM34.5 184.3V208H87V184.3Z"/>'
+             '<path fill="#ffd23f" d="M321.8 97.3L303.8 133H285.8L303.8 97.3Z"/>')
 BASE = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz %,.:/+-()#"
 LABELS = ("Contributions", "Current streak", "Longest streak", "Public repos", "Last 30 days",
           "Top languages", "days", "Stats unavailable", "C++", "C#", "Jupyter Notebook")
@@ -70,11 +73,16 @@ def icon_path(slug):
         return re.search(r'<path d="([^"]+)"', r.read().decode()).group(1)
 
 
-def build_contact(label, path_d, color):
+def glyph(slug, color):
+    if slug == "site":  # 38px wide, centered in the 64px circle
+        return f'<g transform="translate(13 18.1) scale(.1092)">{SITE_LOGO}</g>'
+    return f'<path transform="translate(18 18) scale(1.1667)" fill="{color}" d="{icon_path(slug)}"/>'
+
+
+def build_contact(label, inner):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" '
             f'role="img" aria-label="{label}">'
-            f'<circle cx="32" cy="32" r="31" fill="#0d1117" stroke="#30363d"/>'
-            f'<path transform="translate(18 18) scale(1.1667)" fill="{color}" d="{path_d}"/></svg>')
+            f'<circle cx="32" cy="32" r="31" fill="#0d1117" stroke="#30363d"/>{inner}</svg>')
 
 
 def write_font_module():
@@ -105,7 +113,7 @@ def main():
     for name, slug, label, color in CONTACTS:
         f = f"assets/contact-{name}.svg"
         with open(f, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(build_contact(label, icon_path(slug), color))
+            fh.write(build_contact(label, glyph(slug, color)))
         c = open(f, encoding="utf-8").read()
         ET.fromstring(c)
         assert "<script" not in c and "href" not in c and len(c.encode()) <= 8192, f
@@ -120,7 +128,7 @@ def main():
     for name, slug, label, color in CONTACTS:
         f = f"assets/contact-{name}.svg"
         with open(f, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(build_contact(label, icon_path(slug), color))
+            fh.write(build_contact(label, glyph(slug, color)))
         assert open(f, encoding="utf-8").read() == first[f], "not deterministic"
     write_font_module()
     assert open("stats-api/font.js", encoding="utf-8").read() == js, "font.js not deterministic"
