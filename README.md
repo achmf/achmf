@@ -39,5 +39,5 @@ Software developer building web and mobile products, from database to UI.
 ## Contact
 
 <div align="center">
-  <a href="https://www.linkedin.com/in/achmf/"><img src="assets/contact-linkedin.svg" width="56" alt="LinkedIn"></a>&nbsp;&nbsp;<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=farizi1412@gmail.com"><img src="assets/contact-email.svg" width="56" alt="Email"></a>&nbsp;&nbsp;<a href="https://achmf.vercel.app/"><img src="assets/contact-portfolio.svg" width="56" alt="Portfolio"></a>&nbsp;&nbsp;<a href="https://www.instagram.com/achmf_/"><img src="assets/contact-instagram.svg" width="56" alt="Instagram"></a>
+  <a href="https://www.linkedin.com/in/achmf/"><img src="assets/contact-linkedin.svg" width="56" alt="LinkedIn"></a>&nbsp;&nbsp;<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=farizi1412@gmail.com"><img src="assets/contact-email.svg" width="56" alt="Email"></a>&nbsp;&nbsp;<a href="https://achmf.com/"><img src="assets/contact-portfolio.svg" width="56" alt="Portfolio"></a>&nbsp;&nbsp;<a href="https://www.instagram.com/achmf_/"><img src="assets/contact-instagram.svg" width="56" alt="Instagram"></a>
 </div>
